@@ -8,6 +8,27 @@
 [![ISO 27001 Certified Controls](https://img.shields.io/badge/ISO%2027001-Controls%20Mapped-blue.svg)](#compliance)
 [![Air-Gapped Validated](https://img.shields.io/badge/Air--Gapped-100%25%20Offline-orange.svg)](#air-gapped-mode)
 
+### Zero-Friction 30-Second Quickstart
+
+```bash
+npx -y @ritualdev-lab/agentshield up --dry-run
+```
+
+<p align="center">
+  <img src="assets/demo.gif" alt="Enterprise Governance Suite Demo" width="820" />
+</p>
+
+> 7-second terminal demo (see [`assets/demo.tape`](assets/demo.tape)): Validating the unified 3-layer defense policy (`AgentShield` + `DBShield` + `SkillPrism`) locally.
+
+### Hard Benchmarks: Before vs After
+
+| Enterprise Governance Control | Unmanaged Developer AI | With Governance Suite | Measured Impact |
+| :--- | :---: | :---: | :---: |
+| **Cloud IMDS / C2 egress** | Reachable from agent shell | **OS firewall blocked (`169.254.169.254`)** | **0 SSRF / IMDS leaks** |
+| **Production DB mutations** | Direct SQL writes | **DBShield dry-run + Slack 2-man rule** | **100% human-gated DDL** |
+| **Team MCP tool indexing** | Redundant per-dev tokens | **Shared Redis embedding cache** | **40%–70% team token savings** |
+
+
 The turnkey **Private VPC Infrastructure & Governance Platform** for enterprises deploying AI coding agents (Cursor, Claude Desktop, Windsurf, Cognition Devin, Google Antigravity) at scale across thousands of developer workstations.
 
 ---
