@@ -1,7 +1,7 @@
 {
   "name": "@ritualdev-lab/enterprise-governance-suite",
   "version": "3.0.0",
-  "description": "Enterprise Fleet Governance Suite: Centralized .ritualrules synchronization via corporate SSO (OIDC/SAML) and OpenTelemetry fleet collectors",
+  "description": "Enterprise fleet governance & .ritualrules policy sync via SSO (OIDC/SAML) & OpenTelemetry.",
   "type": "module",
   "scripts": {
     "test": "vitest run",
@@ -17,8 +17,11 @@
     "siem",
     "agentshield",
     "dbshield",
+    "skillprism",
     "ai-agent-security",
-    "mcp-governance"
+    "mcp-governance",
+    "compliance",
+    "soc2"
   ],
   "homepage": "https://ritualdev.in/enterprise",
   "repository": {

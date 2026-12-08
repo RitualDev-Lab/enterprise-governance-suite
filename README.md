@@ -20,7 +20,7 @@ npx -y @ritualdev-lab/agentshield up --dry-run
 
 > 7-second terminal demo (see [`assets/demo.tape`](assets/demo.tape)): Validating the unified 3-layer defense policy (`AgentShield` + `DBShield` + `SkillPrism`) locally.
 
-### Hard Benchmarks: Before vs After
+## ⚖️ Comparison: Hard Benchmarks & Before vs After
 
 | Enterprise Governance Control | Unmanaged Developer AI | With Governance Suite | Measured Impact |
 | :--- | :---: | :---: | :---: |
@@ -78,7 +78,7 @@ The platform records every database mutation attempt, dry-run token verification
 
 ---
 
-## 📦 What's Inside
+## 📦 What's Inside & Features
 
 | Component | Purpose & Enterprise Protection |
 | :--- | :--- |
@@ -89,7 +89,7 @@ The platform records every database mutation attempt, dry-run token verification
 
 ---
 
-## 🚀 Quick Deployment Guide
+## ⚙️ Configuration & Quick Deployment Guide
 
 ### Option 1: Terraform on AWS (1-Click VPC + EKS + ElastiCache)
 
