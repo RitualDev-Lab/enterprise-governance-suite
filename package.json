@@ -34,7 +34,7 @@
   "author": "RitualDev Lab <security@ritualdev.in>",
   "license": "Apache-2.0",
   "devDependencies": {
-    "@types/node": "^22.10.1",
+    "@types/node": "^26.6.11",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"
   },
