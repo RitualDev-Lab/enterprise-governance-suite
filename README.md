@@ -4,14 +4,27 @@
 [![Website](https://img.shields.io/badge/Website-ritualdev.in%2Fenterprise-00F59B.svg)](https://ritualdev.in/enterprise)
 [![IDE Extension](https://img.shields.io/badge/Open_VSX-Ritual_Agent_Defense-blue.svg)](https://open-vsx.org/extension/ritualdev-lab/ritual-agent-defense)
 [![Sponsor on Dodo Payments](https://img.shields.io/badge/Sponsor-Dodo%20Payments-8b5cf6?style=flat-square&logo=shield&logoColor=white)](https://checkout.dodopayments.com/buy/pdt_0NpjONGugY5QkrFDUaPva)
-[![SOC 2 Type II Ready](https://img.shields.io/badge/SOC%202%20Type%20II-Compliant-10b981.svg)](#compliance)
-[![ISO 27001 Certified Controls](https://img.shields.io/badge/ISO%2027001-Controls%20Mapped-blue.svg)](#compliance)
-[![Air-Gapped Validated](https://img.shields.io/badge/Air--Gapped-100%25%20Offline-orange.svg)](#air-gapped-mode)
+[![SOC 2 Control Mapping](https://img.shields.io/badge/SOC%202%20Type%20II-Control%20Mapping-10b981.svg)](#compliance)
+[![ISO 27001 Controls Mapped](https://img.shields.io/badge/ISO%2027001-Controls%20Mapped-blue.svg)](#compliance)
+[![Self-Hosted VPC](https://img.shields.io/badge/VPC-Self--Hosted%20Default-orange.svg)](#air-gapped-mode)
 
 ### Zero-Friction 30-Second Quickstart
 
+- **Supported Platforms & Runtimes:** Node.js `>= 20.0.0` (CLI policy validator), Terraform `>= 1.6`, and Kubernetes `>= 1.28` on Linux, macOS, and Windows.
+- **Run Without Installing vs Project Dependency:** Test locally via `npx -y @ritualdev-lab/agentshield up --dry-run` or add `@ritualdev-lab/enterprise-governance-suite` to infrastructure repos (`npm install @ritualdev-lab/enterprise-governance-suite`).
+
 ```bash
 npx -y @ritualdev-lab/agentshield up --dry-run
+# Expected output:
+# [DRY-RUN] Validated AgentShield + DBShield + SkillPrism policy graph (3 layers active)
+```
+
+**Minimal Policy Config (`ritual.policy.yaml`):**
+
+```yaml
+network: { denyMetadataIp: true }
+sql: { requireDryRun: true, maxMutationRows: 50 }
+mcp: { mode: "jit" }
 ```
 
 <p align="center">
@@ -25,7 +38,7 @@ npx -y @ritualdev-lab/agentshield up --dry-run
 | Enterprise Governance Control | Unmanaged Developer AI | With Governance Suite | Measured Impact |
 | :--- | :---: | :---: | :---: |
 | **Cloud IMDS / C2 egress** | Reachable from agent shell | **OS firewall blocked (`169.254.169.254`)** | **0 SSRF / IMDS leaks** |
-| **Production DB mutations** | Direct SQL writes | **DBShield dry-run + Slack 2-man rule** | **100% human-gated DDL** |
+| **Production DB mutations** | Direct SQL writes | **DBShield dry-run + Slack 2-man rule** | **Human-gated destructive DDL** |
 | **Team MCP tool indexing** | Redundant per-dev tokens | **Shared Redis embedding cache** | **40%–70% team token savings** |
 
 
