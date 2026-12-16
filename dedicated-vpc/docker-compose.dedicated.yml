@@ -1,0 +1,71 @@
+# Dedicated Single-Tenant Enterprise Control Plane Stack
+# Combines agent-defense-hub + DBShield wire proxy + SkillPrism Redis + Caddy TLS.
+# Provision ONLY after customer executes an annual Enterprise Managed Cloud MSA.
+
+services:
+  agent-defense-hub:
+    build:
+      context: ..
+      dockerfile: agent-defense-hub/Dockerfile
+    container_name: "${TENANT_SLUG:-acme}-defense-hub"
+    ports:
+      - "127.0.0.1:8443:8443"
+    environment:
+      HUB_HOST: "0.0.0.0"
+      HUB_PORT: "8443"
+      TENANT_ID: "${TENANT_SLUG:-acme}"
+      OIDC_ISSUER_URL: "${OIDC_ISSUER_URL:-}"
+      OIDC_CLIENT_ID: "${OIDC_CLIENT_ID:-}"
+      SKILLPRISM_REDIS_MASTER: "redis:6379"
+      SKILLPRISM_AZ: "${SKILLPRISM_AZ:-az-1}"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    depends_on:
+      - redis
+    networks:
+      - tenant-vpc
+    restart: unless-stopped
+
+  dbshield-proxy:
+    image: ghcr.io/ritualdev-lab/dbshield:0.2.3
+    container_name: "${TENANT_SLUG:-acme}-dbshield-proxy"
+    ports:
+      - "127.0.0.1:5433:5433"
+    environment:
+      DBSHIELD_STRICT: "true"
+      DBSHIELD_PORT: "5433"
+      DBSHIELD_CONTROL_PLANE_URL: "http://agent-defense-hub:8443"
+      AGENTSHIELD_ORG_ID: "${TENANT_SLUG:-acme}"
+      AGENTSHIELD_TOKEN: "${HUB_ENROLL_TOKEN:?Set HUB_ENROLL_TOKEN in environment}"
+      UPSTREAM_DB_HOST: "${UPSTREAM_DB_HOST:-127.0.0.1}"
+      UPSTREAM_DB_PORT: "${UPSTREAM_DB_PORT:-5432}"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64M
+    depends_on:
+      - agent-defense-hub
+    networks:
+      - tenant-vpc
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: "${TENANT_SLUG:-acme}-skillprism-redis"
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - tenant-vpc
+    restart: unless-stopped
+
+networks:
+  tenant-vpc:
+    driver: bridge
